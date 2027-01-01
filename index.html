@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Events &amp; Decorations — Perkit, Armoor &amp; Nizamabad</title>
+  <meta name="description" content="Joyful, bespoke wedding mandapams, birthday balloon arches, cradle ceremonies, lotus themes, DJ &amp; car decorations across Perkit, Armoor &amp; Nizamabad. Collaborated with Sonna Convention Perkit &amp; Hazari Convention Armoor." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient festive petals -->
+  <div class="ambient-petals" aria-hidden="true" id="ambientPetals"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#home" class="brand-mark" aria-label="Raj Events and Decorations Home">
+        <span class="brand-lotus" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C9.6 6.4 8.5 9.6 8.5 12.2C8.5 14.5 10 16.5 12 17.5C14 16.5 15.5 14.5 15.5 12.2C15.5 9.6 14.4 6.4 12 3Z" fill="#C81E56"/>
+            <path d="M12 17.5C9.2 16.8 6.4 14.6 5.2 10.6C7.6 11.2 9.8 12.9 11.2 15.4" fill="#F59E0B" opacity="0.9"/>
+            <path d="M12 17.5C14.8 16.8 17.6 14.6 18.8 10.6C16.4 11.2 14.2 12.9 12.8 15.4" fill="#F59E0B" opacity="0.9"/>
+            <path d="M12 17.5C7.6 18.1 4.2 16.5 2.5 14C4.6 13.7 6.8 14.2 8.7 15.4" fill="#D97706" opacity="0.65"/>
+            <path d="M12 17.5C16.4 18.1 19.8 16.5 21.5 14C19.4 13.7 17.2 14.2 15.3 15.4" fill="#D97706" opacity="0.65"/>
+            <path d="M6 19.2C8.8 20.6 15.2 20.6 18 19.2" stroke="#0F5C6E" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span data-bind="brandName">Raj Events &amp; Decorations</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#book">Book Now</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#book" class="btn btn-primary">Book Event</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+            </svg>
+            <span data-bind="serviceAreasPill">Serving Perkit • Armoor • Nizamabad</span>
+          </div>
+
+          <h1 id="heroHeadline">
+            Crafting Joyful,<br />
+            <span class="accent-word">Unforgettable</span> Celebrations
+          </h1>
+
+          <p class="hero-sub" data-bind="heroSubtitle">
+            Bespoke South Indian floral mandapams, vibrant birthday balloon arches, traditional cradle ceremonies, DJ &amp; car decor across Perkit, Armoor &amp; Nizamabad.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#book" class="btn btn-primary">
+              <span>Book Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#gallery" class="btn btn-outline">Explore Gallery</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value" data-bind="experienceYears">2+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-bind="eventsCompleted">100+</span>
+              <span class="stat-label">Joyful Events</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-bind="collabCount">2</span>
+              <span class="stat-label">Partner Conventions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="hero-arch-frame">
+            <div class="hero-arch-inner">
+              <img id="heroImage" src="images/grand-wedding-mandapam.jpg" alt="Grand South Indian floral wedding mandapam by Raj Events & Decorations" />
+            </div>
+            <div class="hero-badge" data-bind="heroBadge">
+              2+ Years • Custom Floral, Balloon &amp; Stage Themes
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">What We Craft</span>
+          <h2>Celebration Services Made With Love</h2>
+          <p>From sacred wedding mandapams to playful birthday arches, DJ nights, and fresh floral car decor — every detail is styled to match your joy.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated dynamically from data store -->
+        </div>
+        <div class="services-dots" id="servicesDots" aria-label="Service slide indicators"></div>
+      </div>
+    </section>
+
+    <!-- Venue Collaborations Section -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Trusted Partnerships</span>
+          <h2>Our Venue Collaborations</h2>
+          <p>Proudly collaborating with premier convention halls in Perkit and Armoor for seamless, grand event setups.</p>
+        </div>
+
+        <div class="collab-grid" id="collabGrid">
+          <!-- Populated dynamically from data store -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Gallery Section -->
+    <section class="section section-blush" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Portfolio Showcase</span>
+          <h2>Our Signature Work</h2>
+          <p>Real celebrations designed and decorated by Raj Events &amp; Decorations. Tap any photo to view it up close.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter gallery by event type">
+          <!-- Filter pills populated dynamically -->
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Gallery items populated dynamically from data store -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Now Section -->
+    <section class="section" id="book">
+      <div class="container">
+        <div class="book-wrapper">
+          <aside class="book-info-card reveal">
+            <div>
+              <span class="section-kicker" style="color: var(--gold-soft);">Reserve Your Date</span>
+              <h2>Plan Your Celebration With Us</h2>
+              <p>Tell us your event date and theme idea — Prasad will get back to you promptly with custom decoration designs and a quote.</p>
+
+              <div class="quick-contact-list">
+                <a class="quick-contact-item" id="callLinkCard" href="tel:+919966144277">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="quick-label">Direct Call</span>
+                    <span class="quick-value"><span data-bind="ownerName">Prasad</span> • <span data-bind="phone">9966144277</span></span>
+                  </span>
+                </a>
+
+                <a class="quick-contact-item" id="waLinkCard" href="https://wa.me/919966144277" target="_blank" rel="noopener">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="quick-label">WhatsApp Inquiry</span>
+                    <span class="quick-value">Chat instantly with <span data-bind="ownerName">Prasad</span></span>
+                  </span>
+                </a>
+
+                <div class="quick-contact-item">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="quick-label">Service Areas</span>
+                    <span class="quick-value" data-bind="serviceAreas">Perkit, Armoor &amp; Nizamabad</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.88rem; color: rgba(255,255,255,0.82);" data-bind="hours">
+              Available 7 Days a Week
+            </div>
+          </aside>
+
+          <div class="book-form-card reveal reveal-delay-1">
+            <h3>Request a Custom Quote</h3>
+            <p>Fill in your event details below and send directly to Prasad on WhatsApp for fast confirmation.</p>
+
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="custName">Your Name *</label>
+                  <input type="text" id="custName" name="custName" placeholder="e.g. Suresh Reddy" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="custPhone">Mobile Number *</label>
+                  <input type="tel" id="custPhone" name="custPhone" placeholder="10-digit number" pattern="[0-9+\s-]{10,15}" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="eventType">Event Type *</label>
+                  <select id="eventType" name="eventType" required>
+                    <option value="">Select event type</option>
+                    <option value="Wedding / Mandapam">Wedding / Mandapam</option>
+                    <option value="Birthday / Balloon Stage">Birthday / Balloon Stage</option>
+                    <option value="Cradle Ceremony">Cradle Ceremony</option>
+                    <option value="Traditional Lotus / Engagement">Traditional Lotus / Engagement</option>
+                    <option value="DJ & Stage Lighting">DJ &amp; Stage Lighting</option>
+                    <option value="Car Decoration">Car Decoration</option>
+                    <option value="Complete Event Package">Complete Event Package</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="eventDate">Event Date *</label>
+                  <input type="date" id="eventDate" name="eventDate" required />
+                </div>
+
+                <div class="form-field full">
+                  <label for="eventVenue">Preferred Venue / Area</label>
+                  <select id="eventVenue" name="eventVenue">
+                    <option value="Sonna Convention, Perkit">Sonna Convention, Perkit</option>
+                    <option value="Hazari Convention, Armoor">Hazari Convention, Armoor</option>
+                    <option value="Perkit">Other Venue in Perkit</option>
+                    <option value="Armoor">Other Venue in Armoor</option>
+                    <option value="Nizamabad">Other Venue in Nizamabad</option>
+                    <option value="Home / Private Function">Home / Private Function</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label for="eventNotes">Theme / Special Requests</label>
+                  <textarea id="eventNotes" name="eventNotes" rows="3" placeholder="Share colors, flowers, DJ, car decor, or any photo from our gallery you liked..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-whatsapp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  Send Inquiry on WhatsApp
+                </button>
+                <span class="form-note">Opens WhatsApp pre-filled with your details.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-banner">
+        <div>
+          <h2 data-bind="brandName">Raj Events &amp; Decorations</h2>
+          <p>Making every celebration in <span data-bind="serviceAreas">Perkit, Armoor &amp; Nizamabad</span> radiant and joyful.</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+          <a href="tel:+919966144277" class="btn btn-gold" id="footerCallBtn">Call <span data-bind="ownerName">Prasad</span></a>
+          <span class="footer-contact-pill">
+            <span data-bind="ownerName">Prasad</span> • <span data-bind="phone">9966144277</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="currentYear"></span> <span data-bind="brandName">Raj Events &amp; Decorations</span>. All rights reserved.
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#book">Book Now</a>
+          <a href="#contact">Contact</a>
+          <a href="#" id="footerInstagram" target="_blank" rel="noopener" hidden>Instagram</a>
+          <a href="#" id="footerEmail" hidden>Email</a>
+        </nav>
+
+        <a href="admin.html" class="owner-link" title="Owner-only portal to edit details and add latest photos">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Owner Login
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Dialog Lightbox -->
+  <dialog class="lightbox" id="galleryLightbox" closedby="any" aria-label="Event photo preview">
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-caption">
+      <div>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+      <a href="#book" class="btn btn-gold" id="lightboxBookBtn">Book Similar Theme</a>
+    </div>
+  </dialog>
+
+  <!-- Sticky Mobile Bottom Quick-Action Bar -->
+  <nav class="mobile-action-bar" aria-label="Quick mobile actions">
+    <a href="tel:+919966144277" class="mab-call" id="mobCallBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a href="https://wa.me/919966144277" target="_blank" rel="noopener" class="mab-wa" id="mobWaBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#book" class="mab-book">
+      Book Now
+    </a>
+  </nav>
+
+  <!-- Floating WhatsApp Quick Button (Desktop) -->
+  <a href="https://wa.me/919966144277" target="_blank" rel="noopener" class="fab-whatsapp" id="fabWhatsapp" aria-label="Chat with Prasad on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

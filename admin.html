@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Portal — Raj Events &amp; Decorations</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Login Gate -->
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <div class="brand-lotus" style="margin: 0 auto; width: 56px; height: 56px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C9.6 6.4 8.5 9.6 8.5 12.2C8.5 14.5 10 16.5 12 17.5C14 16.5 15.5 14.5 15.5 12.2C15.5 9.6 14.4 6.4 12 3Z" fill="#C81E56"/>
+          <path d="M12 17.5C9.2 16.8 6.4 14.6 5.2 10.6C7.6 11.2 9.8 12.9 11.2 15.4" fill="#F59E0B"/>
+          <path d="M12 17.5C14.8 16.8 17.6 14.6 18.8 10.6C16.4 11.2 14.2 12.9 12.8 15.4" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <h1>Owner Portal</h1>
+      <p>Sign in to update Raj Events &amp; Decorations details, add latest photos, and manage collaborations.</p>
+
+      <form id="loginForm">
+        <div class="form-field" style="text-align: left; margin-bottom: 14px;">
+          <label for="ownerPin">Owner Password / PIN</label>
+          <input type="password" id="ownerPin" placeholder="Enter owner password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin Panel</button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+
+      <div class="login-hint" id="defaultPinHint">
+        First-time password: <strong>raj2025</strong><br />
+        (Change it right after logging in under <em>Security &amp; Backup</em>.)
+      </div>
+
+      <p style="margin: 18px 0 0; font-size: 0.86rem;">
+        <a href="index.html" style="color: var(--teal); font-weight: 700;">&larr; Back to Public Website</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Authenticated Dashboard -->
+  <div id="dashboardView" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-title">
+          <span>Raj Events &amp; Decorations</span>
+          <span class="admin-badge">Owner Portal</span>
+        </div>
+        <div class="admin-actions">
+          <a href="index.html" class="btn btn-outline btn-sm" target="_blank">Preview Website</a>
+          <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="notice-box">
+        <strong>How saving works:</strong> Changes you save here update immediately in this browser.
+        When you're hosting online and want <strong>all visitors on every phone/PC</strong> to see your new edits or photos, open
+        <strong>Security &amp; Backup &rarr; Export site-data.js</strong> and replace <code>data/site-data.js</code> in your project folder.
+      </div>
+
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-details">Business Details</button>
+        <button type="button" class="tab-btn" data-tab="tab-gallery">Gallery &amp; Photos</button>
+        <button type="button" class="tab-btn" data-tab="tab-services">Services</button>
+        <button type="button" class="tab-btn" data-tab="tab-collabs">Venue Collaborations</button>
+        <button type="button" class="tab-btn" data-tab="tab-security">Security &amp; Backup</button>
+      </nav>
+
+      <!-- Tab 1: Business Details -->
+      <section class="panel active" id="tab-details">
+        <h2>Business &amp; Contact Details</h2>
+        <p class="panel-sub">Update your headline, phone number, WhatsApp, experience years, service areas, or optional social links.</p>
+
+        <form id="detailsForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fBrandName">Business Name</label>
+              <input type="text" id="fBrandName" required />
+            </div>
+            <div class="form-field">
+              <label for="fTagline">Hero Headline</label>
+              <input type="text" id="fTagline" required />
+            </div>
+            <div class="form-field full">
+              <label for="fHeroSubtitle">Hero Description</label>
+              <textarea id="fHeroSubtitle" rows="2"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="fHeroBadge">Hero Badge Text</label>
+              <input type="text" id="fHeroBadge" />
+            </div>
+            <div class="form-field">
+              <label for="fServiceAreas">Service Areas</label>
+              <input type="text" id="fServiceAreas" placeholder="Perkit, Armoor & Nizamabad" />
+            </div>
+            <div class="form-field">
+              <label for="fExpYears">Experience Years</label>
+              <input type="text" id="fExpYears" placeholder="2+" />
+            </div>
+            <div class="form-field">
+              <label for="fEventsCount">Events Completed</label>
+              <input type="text" id="fEventsCount" placeholder="100+" />
+            </div>
+            <div class="form-field">
+              <label for="fOwnerName">Owner / Contact Name</label>
+              <input type="text" id="fOwnerName" required />
+            </div>
+            <div class="form-field">
+              <label for="fPhone">Phone Number</label>
+              <input type="text" id="fPhone" required />
+            </div>
+            <div class="form-field">
+              <label for="fWhatsapp">WhatsApp Number (with 91 country code)</label>
+              <input type="text" id="fWhatsapp" placeholder="919966144277" />
+            </div>
+            <div class="form-field">
+              <label for="fHours">Availability / Hours</label>
+              <input type="text" id="fHours" placeholder="Available 7 Days a Week" />
+            </div>
+            <div class="form-field">
+              <label for="fInstagram">Instagram Link or @handle (optional)</label>
+              <input type="text" id="fInstagram" placeholder="@rajevents" />
+            </div>
+            <div class="form-field">
+              <label for="fEmail">Email ID (optional)</label>
+              <input type="email" id="fEmail" placeholder="rajevents@example.com" />
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary">Save Business Details</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 2: Gallery & Photos -->
+      <section class="panel" id="tab-gallery">
+        <h2>Gallery &amp; Latest Photos</h2>
+        <p class="panel-sub">Upload fresh event photos straight from your phone or computer, or remove older ones.</p>
+
+        <form id="addPhotoForm" style="background: var(--ivory-soft); border: 1px dashed var(--gold-line); border-radius: 18px; padding: 20px;">
+          <h3 style="font-family: var(--font-display); margin: 0 0 14px;">Add a New Event Photo</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="pTitle">Photo Title *</label>
+              <input type="text" id="pTitle" placeholder="e.g. Royal Haldi Stage Decor" required />
+            </div>
+            <div class="form-field">
+              <label for="pCategory">Category *</label>
+              <select id="pCategory" required>
+                <option value="Weddings">Weddings</option>
+                <option value="Birthdays">Birthdays</option>
+                <option value="Cradle Ceremony">Cradle Ceremony</option>
+                <option value="Traditional">Traditional</option>
+                <option value="Lighting & DJ">Lighting &amp; DJ</option>
+                <option value="Car Decor">Car Decor</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pVenue">Venue / Area</label>
+              <input type="text" id="pVenue" placeholder="e.g. Sonna Convention, Perkit" />
+            </div>
+            <div class="form-field">
+              <label for="pFile">Upload Image (JPG/PNG)</label>
+              <input type="file" id="pFile" accept="image/*" />
+            </div>
+            <div class="form-field full">
+              <label for="pUrl">Or Paste Image URL / Path (optional if uploading above)</label>
+              <input type="text" id="pUrl" placeholder="https://... or images/new-photo.jpg" />
+            </div>
+            <div class="form-field full">
+              <label for="pDesc">Short Description</label>
+              <input type="text" id="pDesc" placeholder="Brief note about colors, flowers, or setup" />
+            </div>
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary">Add Photo to Gallery</button>
+          </div>
+        </form>
+
+        <div class="admin-gallery-grid" id="adminGalleryGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Tab 3: Services -->
+      <section class="panel" id="tab-services">
+        <h2>Services Manager</h2>
+        <p class="panel-sub">Add, edit, or remove decoration &amp; event services shown on your home page.</p>
+
+        <div class="item-list" id="adminServicesList"></div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" class="btn btn-teal btn-sm" id="addServiceBtn">+ Add New Service</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveServicesBtn">Save Services</button>
+        </div>
+      </section>
+
+      <!-- Tab 4: Venue Collaborations -->
+      <section class="panel" id="tab-collabs">
+        <h2>Venue Collaborations</h2>
+        <p class="panel-sub">Manage partner convention halls like Sonna Convention (Perkit) and Hazari Convention (Armoor).</p>
+
+        <div class="item-list" id="adminCollabsList"></div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" class="btn btn-teal btn-sm" id="addCollabBtn">+ Add Venue Partner</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveCollabsBtn">Save Collaborations</button>
+        </div>
+      </section>
+
+      <!-- Tab 5: Security & Backup -->
+      <section class="panel" id="tab-security">
+        <h2>Security &amp; Backup</h2>
+        <p class="panel-sub">Change your owner password, export your live data file for hosting, or reset to defaults.</p>
+
+        <form id="changePinForm" style="max-width: 460px; margin-bottom: 30px;">
+          <h3 style="font-family: var(--font-display); margin: 0 0 12px;">Change Owner Password</h3>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-field">
+              <label for="newPin">New Password / PIN (min 4 characters)</label>
+              <input type="password" id="newPin" minlength="4" required />
+            </div>
+            <div class="form-field">
+              <label for="confirmPin">Confirm New Password / PIN</label>
+              <input type="password" id="confirmPin" minlength="4" required />
+            </div>
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-teal btn-sm">Update Password</button>
+          </div>
+        </form>
+
+        <div style="border-top: 1px dashed var(--gold-line); padding-top: 24px;">
+          <h3 style="font-family: var(--font-display); margin: 0 0 10px;">Export &amp; Publish Updates</h3>
+          <p class="panel-sub" style="margin-bottom: 16px;">
+            Download an updated <code>site-data.js</code> file (including any uploaded images) and replace <code>data/site-data.js</code> to make changes visible to every visitor.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportJsBtn">Export site-data.js</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Export Backup JSON</button>
+            <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              Import Backup JSON
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="resetDataBtn">Reset to Default Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

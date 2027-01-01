@@ -1,0 +1,295 @@
+/* ============================================================
+   Raj Events & Decorations — Owner Admin Portal Styles
+   Matches the joyful ivory, gold, rose & teal brand system
+   ============================================================ */
+
+body.admin-body {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(251, 191, 36, 0.16), transparent 36%),
+    radial-gradient(circle at 92% 85%, rgba(15, 92, 110, 0.12), transparent 40%),
+    var(--ivory);
+  min-height: 100vh;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  background: var(--white);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-hover);
+  text-align: center;
+}
+
+.login-card h1 {
+  font-family: var(--font-display);
+  margin: 14px 0 6px;
+  font-size: 1.85rem;
+}
+
+.login-card p {
+  margin: 0 0 24px;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.login-hint {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ivory-soft);
+  border: 1px dashed var(--gold-line);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.login-error {
+  color: var(--rose);
+  font-weight: 700;
+  font-size: 0.86rem;
+  min-height: 20px;
+  margin-top: 8px;
+}
+
+/* Admin Workspace Shell */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 249, 242, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.admin-header-inner {
+  width: min(1240px, 94vw);
+  margin: 0 auto;
+  min-height: 74px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.admin-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-badge {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-main {
+  width: min(1240px, 94vw);
+  margin: 28px auto 64px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: var(--white);
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--gold);
+  color: var(--rose);
+}
+
+.tab-btn.active {
+  background: linear-gradient(120deg, var(--teal), var(--teal-deep));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(15, 92, 110, 0.22);
+}
+
+.panel {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--shadow-soft);
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.panel-sub {
+  margin: 0 0 22px;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.notice-box {
+  background: var(--ivory-soft);
+  border: 1px solid var(--gold-line);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.notice-box strong {
+  color: var(--ink);
+}
+
+/* Gallery Manager Cards */
+.admin-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.admin-photo-card {
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fffdfb;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #f5ebe0;
+}
+
+.admin-photo-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.admin-photo-body h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.admin-photo-meta {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+
+.admin-photo-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+}
+
+.item-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.editable-row {
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fffdfb;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s var(--ease-smooth);
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 700px) {
+  .editable-row {
+    grid-template-columns: 1fr;
+  }
+}
