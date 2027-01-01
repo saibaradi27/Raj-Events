@@ -1,15 +1,16 @@
 /**
- * Raj Events & Decorations — Owner Admin Panel Controller
+ * Raj Events & Decorations — Live Cloud Owner Admin Controller (Supabase)
  */
 (function () {
   let data = window.RajStore.loadData();
 
-  function toast(msg) {
+  function toast(msg, isError = false) {
     const el = document.getElementById("toast");
     el.textContent = msg;
+    el.style.background = isError ? "#b91c1c" : "var(--teal-deep)";
     el.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    toast._t = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
   function escapeHtml(str) {
@@ -20,9 +21,22 @@
       .replace(/"/g, "&quot;");
   }
 
-  function showDashboard() {
+  function setBusy(btn, busy, busyLabel) {
+    if (!btn) return;
+    if (busy) {
+      btn.dataset.origLabel = btn.textContent;
+      btn.textContent = busyLabel || "Saving...";
+      btn.disabled = true;
+    } else {
+      btn.textContent = btn.dataset.origLabel || btn.textContent;
+      btn.disabled = false;
+    }
+  }
+
+  async function showDashboard() {
     document.getElementById("loginView").hidden = true;
     document.getElementById("dashboardView").hidden = false;
+    data = await window.RajStore.loadDataAsync();
     populateDetailsForm();
     renderAdminGallery();
     renderServicesEditor();
@@ -32,8 +46,6 @@
   function showLogin() {
     document.getElementById("dashboardView").hidden = true;
     document.getElementById("loginView").hidden = false;
-    const hint = document.getElementById("defaultPinHint");
-    if (hint) hint.hidden = !window.RajStore.isDefaultPassword();
   }
 
   // Tabs
@@ -45,24 +57,30 @@
     });
   });
 
-  // Login / Logout
+  // Login / Logout (Real Supabase Auth)
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const pin = document.getElementById("ownerPin").value.trim();
+    const email = document.getElementById("ownerEmail").value.trim();
+    const pin = document.getElementById("ownerPin").value;
     const err = document.getElementById("loginError");
-    const ok = await window.RajStore.verifyPassword(pin);
-    if (!ok) {
-      err.textContent = "Incorrect password. Please try again.";
-      return;
-    }
+    const btn = document.getElementById("loginSubmitBtn");
+
     err.textContent = "";
-    window.RajStore.setAuthenticated(true);
-    document.getElementById("ownerPin").value = "";
-    showDashboard();
+    setBusy(btn, true, "Signing in...");
+    try {
+      await window.RajStore.signIn(email, pin);
+      document.getElementById("ownerPin").value = "";
+      await showDashboard();
+      toast("Welcome back! Connected to live cloud.");
+    } catch (error) {
+      err.textContent = error.message || "Invalid email or password.";
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
-  document.getElementById("logoutBtn").addEventListener("click", () => {
-    window.RajStore.setAuthenticated(false);
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await window.RajStore.signOut();
     showLogin();
   });
 
@@ -85,8 +103,11 @@
     document.getElementById("fEmail").value = c.email || "";
   }
 
-  document.getElementById("detailsForm").addEventListener("submit", (e) => {
+  document.getElementById("detailsForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const btn = document.getElementById("saveDetailsBtn");
+    setBusy(btn, true, "Saving live...");
+
     data.brand.name = document.getElementById("fBrandName").value.trim();
     data.brand.tagline = document.getElementById("fTagline").value.trim();
     data.brand.heroSubtitle = document.getElementById("fHeroSubtitle").value.trim();
@@ -102,25 +123,26 @@
     data.contact.instagram = document.getElementById("fInstagram").value.trim();
     data.contact.email = document.getElementById("fEmail").value.trim();
 
-    window.RajStore.saveData(data);
-    toast("Business details saved!");
+    try {
+      await window.RajStore.saveDataAsync(data);
+      toast("Live everywhere! Business details updated.");
+    } catch (err) {
+      toast("Save failed: " + (err.message || "Check Supabase setup SQL"), true);
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
   // Gallery Manager
-  async function renderAdminGallery() {
+  function renderAdminGallery() {
     const grid = document.getElementById("adminGalleryGrid");
-    const items = await Promise.all(
-      (data.gallery || []).map(async (item) => ({
-        ...item,
-        src: await window.RajStore.resolveImageSrc(item.image)
-      }))
-    );
+    const items = data.gallery || [];
 
     grid.innerHTML = items
       .map(
         (item, idx) => `
       <div class="admin-photo-card">
-        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" />
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
         <div class="admin-photo-body">
           <h4>${escapeHtml(item.title)}</h4>
           <div class="admin-photo-meta">${escapeHtml(item.category)} • ${escapeHtml(item.venue || "")}</div>
@@ -136,12 +158,16 @@
       .join("");
 
     grid.querySelectorAll("[data-hero]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-hero"));
         data.brand.heroImage = data.gallery[idx].image;
-        window.RajStore.saveData(data);
-        renderAdminGallery();
-        toast("Hero banner photo updated!");
+        try {
+          await window.RajStore.saveDataAsync(data);
+          renderAdminGallery();
+          toast("Hero banner updated live everywhere!");
+        } catch (err) {
+          toast("Failed: " + err.message, true);
+        }
       });
     });
 
@@ -149,20 +175,23 @@
       btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-del"));
         const removed = data.gallery[idx];
-        if (!confirm(`Delete "${removed.title}" from the gallery?`)) return;
-        if (removed.image && removed.image.startsWith("idb:")) {
-          await window.RajStore.deleteImageBlob(removed.image.slice(4));
-        }
+        if (!confirm(`Delete "${removed.title}" from the live gallery?`)) return;
         data.gallery.splice(idx, 1);
-        window.RajStore.saveData(data);
-        renderAdminGallery();
-        toast("Photo removed.");
+        try {
+          await window.RajStore.saveDataAsync(data);
+          await window.RajStore.deletePhotoFromCloud(removed.image);
+          renderAdminGallery();
+          toast("Photo deleted live.");
+        } catch (err) {
+          toast("Delete failed: " + err.message, true);
+        }
       });
     });
   }
 
   document.getElementById("addPhotoForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const btn = document.getElementById("uploadPhotoBtn");
     const title = document.getElementById("pTitle").value.trim();
     const category = document.getElementById("pCategory").value;
     const venue = document.getElementById("pVenue").value.trim();
@@ -170,38 +199,37 @@
     const urlInput = document.getElementById("pUrl").value.trim();
     const file = document.getElementById("pFile").files[0];
 
-    let imageField = "";
-    if (file) {
-      try {
-        const dataUrl = await window.RajStore.compressImageFile(file);
-        const mediaId = "photo_" + Date.now();
-        await window.RajStore.saveImageBlob(mediaId, dataUrl);
-        imageField = "idb:" + mediaId;
-      } catch (err) {
-        toast("Failed to process image file.");
-        return;
-      }
-    } else if (urlInput) {
-      imageField = urlInput;
-    } else {
-      toast("Please upload an image file or paste an image URL.");
+    if (!file && !urlInput) {
+      toast("Please choose an image file or paste an image URL.", true);
       return;
     }
 
-    data.gallery.unshift({
-      id: "gal-" + Date.now(),
-      title,
-      category,
-      venue: venue || data.brand.serviceAreas,
-      description: desc,
-      image: imageField,
-      featured: true
-    });
+    setBusy(btn, true, "Uploading live...");
+    try {
+      let imageField = urlInput;
+      if (file) {
+        imageField = await window.RajStore.uploadPhotoToCloud(file);
+      }
 
-    window.RajStore.saveData(data);
-    e.target.reset();
-    renderAdminGallery();
-    toast("New photo added to gallery!");
+      data.gallery.unshift({
+        id: "gal-" + Date.now(),
+        title,
+        category,
+        venue: venue || data.brand.serviceAreas,
+        description: desc,
+        image: imageField,
+        featured: true
+      });
+
+      await window.RajStore.saveDataAsync(data);
+      e.target.reset();
+      renderAdminGallery();
+      toast("Photo published live everywhere!");
+    } catch (err) {
+      toast("Upload failed: " + (err.message || "Check Supabase storage bucket"), true);
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
   // Services Manager
@@ -253,7 +281,9 @@
     renderServicesEditor();
   });
 
-  document.getElementById("saveServicesBtn").addEventListener("click", () => {
+  document.getElementById("saveServicesBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("saveServicesBtn");
+    setBusy(btn, true, "Saving live...");
     const rows = document.querySelectorAll("[data-srv-idx]");
     data.services = Array.from(rows).map((row, idx) => ({
       id: (data.services[idx] && data.services[idx].id) || "srv-" + idx,
@@ -261,8 +291,14 @@
       icon: row.querySelector(".srv-icon").value,
       description: row.querySelector(".srv-desc").value.trim()
     }));
-    window.RajStore.saveData(data);
-    toast("Services updated!");
+    try {
+      await window.RajStore.saveDataAsync(data);
+      toast("Services updated live everywhere!");
+    } catch (err) {
+      toast("Save failed: " + err.message, true);
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
   // Collaborations Manager
@@ -314,7 +350,9 @@
     renderCollabsEditor();
   });
 
-  document.getElementById("saveCollabsBtn").addEventListener("click", () => {
+  document.getElementById("saveCollabsBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("saveCollabsBtn");
+    setBusy(btn, true, "Saving live...");
     const rows = document.querySelectorAll("[data-col-idx]");
     data.collaborations = Array.from(rows).map((row, idx) => ({
       id: (data.collaborations[idx] && data.collaborations[idx].id) || "col-" + idx,
@@ -323,42 +361,39 @@
       role: row.querySelector(".col-role").value.trim(),
       description: row.querySelector(".col-desc").value.trim()
     }));
-    window.RajStore.saveData(data);
-    toast("Venue collaborations saved!");
+    try {
+      await window.RajStore.saveDataAsync(data);
+      toast("Venue collaborations updated live!");
+    } catch (err) {
+      toast("Save failed: " + err.message, true);
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
-  // Security & Password Change
+  // Real Cloud Password Update (updates everywhere instantly!)
   document.getElementById("changePinForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const p1 = document.getElementById("newPin").value;
     const p2 = document.getElementById("confirmPin").value;
+    const btn = document.getElementById("updatePinBtn");
     if (p1 !== p2) {
-      toast("Passwords do not match.");
+      toast("Passwords do not match.", true);
       return;
     }
-    await window.RajStore.setPassword(p1);
-    e.target.reset();
-    const hint = document.getElementById("defaultPinHint");
-    if (hint) hint.hidden = true;
-    toast("Owner password updated successfully!");
+    setBusy(btn, true, "Updating...");
+    try {
+      await window.RajStore.updatePassword(p1);
+      e.target.reset();
+      toast("Password updated everywhere immediately!");
+    } catch (err) {
+      toast("Password update failed: " + err.message, true);
+    } finally {
+      setBusy(btn, false);
+    }
   });
 
-  // Export Helper (inlines any IndexedDB uploaded images so file is portable)
-  async function buildPortableData() {
-    const clone = JSON.parse(JSON.stringify(data));
-    if (clone.brand.heroImage && clone.brand.heroImage.startsWith("idb:")) {
-      const blob = await window.RajStore.getImageBlob(clone.brand.heroImage.slice(4));
-      if (blob) clone.brand.heroImage = blob;
-    }
-    for (const item of clone.gallery) {
-      if (item.image && item.image.startsWith("idb:")) {
-        const blob = await window.RajStore.getImageBlob(item.image.slice(4));
-        if (blob) item.image = blob;
-      }
-    }
-    return clone;
-  }
-
+  // Backup / Restore JSON
   function downloadFile(filename, content, type) {
     const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
@@ -369,16 +404,8 @@
     URL.revokeObjectURL(url);
   }
 
-  document.getElementById("exportJsBtn").addEventListener("click", async () => {
-    const portable = await buildPortableData();
-    const js = `/**\n * Raj Events & Decorations — Exported Website Data\n */\nwindow.RAJ_DEFAULT_DATA = ${JSON.stringify(portable, null, 2)};\n`;
-    downloadFile("site-data.js", js, "application/javascript");
-    toast("Exported site-data.js! Replace data/site-data.js to publish.");
-  });
-
-  document.getElementById("exportJsonBtn").addEventListener("click", async () => {
-    const portable = await buildPortableData();
-    downloadFile("raj-events-backup.json", JSON.stringify(portable, null, 2), "application/json");
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    downloadFile("raj-events-backup.json", JSON.stringify(data, null, 2), "application/json");
     toast("Backup JSON downloaded!");
   });
 
@@ -386,32 +413,46 @@
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
-        const imported = JSON.parse(reader.result);
+        const imported = window.RajStore.mergeWithDefaults(JSON.parse(reader.result));
+        await window.RajStore.saveDataAsync(imported);
         data = imported;
-        window.RajStore.saveData(data);
-        showDashboard();
-        toast("Backup imported successfully!");
-      } catch {
-        toast("Invalid backup JSON file.");
+        populateDetailsForm();
+        renderAdminGallery();
+        renderServicesEditor();
+        renderCollabsEditor();
+        toast("Backup restored live everywhere!");
+      } catch (err) {
+        toast("Import failed: " + err.message, true);
       }
     };
     reader.readAsText(file);
   });
 
-  document.getElementById("resetDataBtn").addEventListener("click", () => {
-    if (!confirm("Reset all website text, gallery items, and edits back to default?")) return;
-    window.RajStore.resetData();
-    data = window.RajStore.loadData();
-    showDashboard();
-    toast("Website reset to defaults.");
+  document.getElementById("resetDataBtn").addEventListener("click", async () => {
+    if (!confirm("Reset live cloud data back to default photos & text?")) return;
+    try {
+      const defaults = window.RajStore.mergeWithDefaults(null);
+      await window.RajStore.saveDataAsync(defaults);
+      data = defaults;
+      populateDetailsForm();
+      renderAdminGallery();
+      renderServicesEditor();
+      renderCollabsEditor();
+      toast("Live site reset to defaults.");
+    } catch (err) {
+      toast("Reset failed: " + err.message, true);
+    }
   });
 
-  // Boot
-  if (window.RajStore.isAuthenticated()) {
-    showDashboard();
-  } else {
-    showLogin();
-  }
+  // Boot — restore existing Supabase session automatically
+  (async function boot() {
+    const session = await window.RajStore.getSession();
+    if (session) {
+      await showDashboard();
+    } else {
+      showLogin();
+    }
+  })();
 })();

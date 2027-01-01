@@ -452,6 +452,17 @@
     setupBookingForm();
     setupRevealObserver();
     await Promise.all([applyHeroImage(), prepareGallery()]);
+
+    // Fetch latest live cloud data from Supabase & refresh view seamlessly
+    if (window.RajStore.loadDataAsync) {
+      const liveData = await window.RajStore.loadDataAsync();
+      siteData = liveData;
+      applyTextBindings();
+      renderServices();
+      renderCollaborations();
+      setupRevealObserver();
+      await Promise.all([applyHeroImage(), prepareGallery()]);
+    }
   }
 
   init();
